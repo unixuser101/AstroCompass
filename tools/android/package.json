@@ -1,0 +1,10 @@
+{
+  "name": "astrocompass-android",
+  "private": true,
+  "description": "Wraps the AstroCompass web app in an Android WebView (Capacitor) to build an APK. See build.sh.",
+  "dependencies": {
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0"
+  }
+}

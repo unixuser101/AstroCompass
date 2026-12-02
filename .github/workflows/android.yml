@@ -1,0 +1,44 @@
+# Builds the Android APK on every push to main (and on demand) and publishes it as a GitHub release.
+# Download: https://github.com/unixuser101/AstroCompass/releases/latest/download/AstroCompass.apk
+name: Android APK
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: apk
+  cancel-in-progress: true
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      # The Ubuntu runner already has the Android SDK (ANDROID_HOME)
+      - name: Build APK
+        run: |
+          tools/android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AstroCompass-apk
+          path: tools/android/AstroCompass.apk
+      - name: Publish release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(git rev-list --count HEAD)
+          gh release create "v1.$n" tools/android/AstroCompass.apk \
+            --title "AstroCompass 1.$n" --latest \
+            --notes "Android app built from ${GITHUB_SHA::7}. On your phone, download AstroCompass.apk below and open it to install (allow installs from your browser if asked)."
