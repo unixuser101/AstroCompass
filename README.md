@@ -6,7 +6,7 @@ It uses your phone's compass, tilt sensor and GPS to show how far the mount's RA
 
 ## Install
 
-Open https://unixuser101.github.io/astrocompass/ in Chrome on Android, then choose **Install app** from the menu. After the first visit it works fully offline.
+Open https://unixuser101.github.io/AstroCompass/ in Chrome on Android, then choose **Install app** from the menu. After the first visit it works fully offline.
 
 ## Accuracy
 
