@@ -8,6 +8,10 @@ It uses your phone's compass, tilt sensor and GPS to show how far the mount's RA
 
 Open https://unixuser101.github.io/AstroCompass/ in Chrome on Android, then choose **Install app** from the menu. After the first visit it works fully offline.
 
+## Android app (APK)
+
+Every change to `main` builds an Android app with GitHub Actions (`.github/workflows/android.yml`) and publishes it as a release. On the phone, download **[AstroCompass.apk](https://github.com/unixuser101/AstroCompass/releases/latest/download/AstroCompass.apk)** and open it to install (Android will ask you to allow installs from your browser). It works fully offline; the first time, allow location access. New versions install over the old one.
+
 ## Accuracy
 
 A phone compass is good to roughly 1–3°. That is enough to get the pole star into your polar scope, or for short exposures. You can do better after using **Calibrate heading**, which measures the compass error against the Moon, Polaris, the Sun's shadow or a landmark. Finish with your polar scope, drift alignment or plate solving.
