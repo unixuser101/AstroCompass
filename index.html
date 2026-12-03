@@ -51,7 +51,7 @@
   .target b { font-size: 17px; }
   .muted { color: var(--muted); }
   .small { font-size: 12.5px; }
-  #scope { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 52vh; margin: 0 auto; }
+  #scope, #level { display: block; width: 100%; aspect-ratio: 1 / 1; max-height: 52vh; margin: 0 auto; }
   .guide { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .guide > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; text-align: center; }
   .guide .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
@@ -60,7 +60,7 @@
   .ok { color: var(--good); } .near { color: var(--warn); } .far { color: var(--bad); }
   .grid { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 3px 10px; font-variant-numeric: tabular-nums; }
   .grid span:nth-child(odd) { color: var(--muted); }
-  #status { text-align: center; font-weight: 600; padding: 8px; border-radius: 12px; margin: 8px 0; border: 1px solid var(--line); }
+  #status, #lvlStatus { text-align: center; font-weight: 600; padding: 8px; border-radius: 12px; margin: 8px 0; border: 1px solid var(--line); }
   details { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin: 8px 0; }
   summary { padding: 10px 12px; font-weight: 600; cursor: pointer; }
   details > div { padding: 0 12px 12px; }
@@ -78,6 +78,8 @@
   #startOverlay.hidden { display: none; }
   ol, ul { padding-left: 20px; margin: 6px 0; } li { margin: 4px 0; }
   .warn { color: var(--warn); }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 2px 0 6px; }
+  .tabs button.on { border-color: var(--accent); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -93,6 +95,10 @@
   <h1>AstroCompass</h1>
   <button id="nightBtn" aria-pressed="false">🔴 Night</button>
 </header>
+
+<nav class="tabs"><button id="tabPole" class="on">Polar align</button><button id="tabLevel">Level tripod</button></nav>
+
+<main id="poleView">
 
 <div class="card target">
   <div><span class="muted small">TARGET</span><br><b id="tgtName">Celestial pole</b></div>
@@ -152,6 +158,33 @@
   </div>
 </details>
 
+</main>
+
+<main id="levelView" hidden>
+<div id="lvlStatus">Waiting for sensors…</div>
+<canvas id="level" width="600" height="600"></canvas>
+<div class="guide">
+  <div><div class="lbl">Tilt</div><div class="val" id="lvlTilt">–</div><div class="dir" id="lvlDir"></div></div>
+  <div><div class="lbl">Turn screw</div><div class="val" id="lvlNext">–</div><div class="dir" id="lvlNextDir"></div></div>
+</div>
+<details open>
+  <summary>Levelling base setup</summary>
+  <div class="small">
+    <p class="muted" style="margin-top:0">Lay the phone flat in the middle of the levelling base. The bubble floats to the high side; get it inside the dashed circle. Easiest: put the phone's top edge pointing at screw A, or set where screw A is below.</p>
+    <div class="row"><label for="screwCount">Number of levelling screws</label>
+      <select id="screwCount"><option value="4">4 screws</option><option value="3">3 screws</option></select></div>
+    <div class="row"><label for="screwA">Screw A, clockwise from the phone's top edge: <b id="screwAVal">0°</b></label><input type="range" id="screwA" min="0" max="355" step="5"></div>
+    <div class="row"><label for="cwRaises">Turning a screw clockwise (seen from above) raises that side</label><input type="checkbox" id="cwRaises"></div>
+    <p class="muted">Not sure? Turn screw A a little clockwise. If the bubble moves towards A, tick this box; if it moves away, untick it.</p>
+    <div class="row"><label for="levelTol">"Level" tolerance (°)</label><input type="number" id="levelTol" min="0.05" max="2" step="0.05"></div>
+    <hr style="border-color:var(--line)">
+    <p class="muted">Calibrate (recommended, the camera bump tilts most phones): put the phone on a flat spot, tap step 1, turn it 180° on the same spot, tap step 2.</p>
+    <div class="row"><button id="lvlCal1">Step 1</button><button id="lvlCal2">Step 2 (after turning 180°)</button><button id="lvlCalReset">Reset</button></div>
+    <p id="lvlCalMsg"></p>
+  </div>
+</details>
+</main>
+
 <details>
   <summary>Settings</summary>
   <div>
@@ -184,7 +217,7 @@
   <summary>How to use</summary>
   <div class="small">
     <ol>
-      <li>Set up the tripod roughly level. Put the mount in its home position (counterweight down, telescope parallel to the RA axis).</li>
+      <li>Set up the tripod and level it with the Level tripod tab. Put the mount in its home position (counterweight down, telescope parallel to the RA axis).</li>
       <li>Away from the mount and any steel, wave the phone in a figure-8 a few times to calibrate the compass. Allow location access. For best accuracy, also use "Calibrate heading" (Moon, Polaris, Sun shadow or a landmark).</li>
       <li>Lay the phone on a flat surface that is parallel to the RA axis (for example the top of the dovetail or tube rings in home position), <b>top edge pointing toward the pole</b>. Or choose "Camera / back" in Settings if you hold the phone against a face perpendicular to the axis.</li>
       <li>Turn the azimuth bolts until the azimuth reads 0, then the altitude bolt until the altitude reads 0. The dot moves to the centre and turns green.</li>
@@ -200,5 +233,6 @@
 <script src="sky.js"></script>
 <script src="app.js"></script>
 <script src="calib.js"></script>
+<script src="level.js"></script>
 </body>
 </html>

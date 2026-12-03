@@ -31,7 +31,7 @@ jobs:
       - name: Create Capacitor Android project (app files bundled, works fully offline)
         run: |
           mkdir -p build/www
-          cp index.html app.js astro.js wmm.js sky.js calib.js sw.js manifest.webmanifest build/www/
+          cp index.html app.js astro.js wmm.js sky.js calib.js level.js sw.js manifest.webmanifest build/www/
           cp -r icons build/www/
           cd build
           npm init -y > /dev/null
