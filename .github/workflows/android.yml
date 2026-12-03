@@ -31,8 +31,9 @@ jobs:
       - name: Create Capacitor Android project (app files bundled, works fully offline)
         run: |
           mkdir -p build/www
-          cp index.html app.js astro.js wmm.js sky.js calib.js level.js sw.js manifest.webmanifest build/www/
+          cp index.html app.js astro.js wmm.js sky.js calib.js level.js version.js update.js sw.js manifest.webmanifest build/www/
           cp -r icons build/www/
+          echo "const APP_VERSION = '1.0.${{ github.run_number }}';" > build/www/version.js
           cd build
           npm init -y > /dev/null
           npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7

@@ -1,7 +1,7 @@
 // Offline support: everything the app needs is precached on install.
 // Network-first so updates arrive when online; falls back to the cache when offline (in the field).
-const CACHE = 'astrocompass-v4';
-const ASSETS = ['./', 'index.html', 'app.js', 'astro.js', 'wmm.js', 'sky.js', 'calib.js', 'level.js', 'manifest.webmanifest',
+const CACHE = 'astrocompass-v5';
+const ASSETS = ['./', 'index.html', 'app.js', 'astro.js', 'wmm.js', 'sky.js', 'calib.js', 'level.js', 'version.js', 'update.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
